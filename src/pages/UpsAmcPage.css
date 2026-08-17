@@ -1,0 +1,714 @@
+/* ── UPS AMC Page ────────────────────────────────── */
+.ups-page {
+  padding-top: 80px;
+}
+
+/* Hero */
+.ups-hero {
+  padding: 80px 0;
+  background: var(--background);
+}
+
+.ups-hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.ups-hero h1 {
+  font-size: 2.25rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--foreground);
+  margin: 0.5rem 0 1rem;
+}
+
+.ups-hero-desc {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--muted-foreground);
+  margin-bottom: 1.5rem;
+}
+
+.ups-hero-usps {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+}
+
+.ups-usp-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.625rem;
+}
+
+.ups-usp-icon {
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  border-radius: 50%;
+  background: var(--secondary-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--secondary);
+}
+
+.ups-usp-item strong {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--foreground);
+  margin-bottom: 0.125rem;
+}
+
+.ups-usp-item span {
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: var(--muted-foreground);
+}
+
+.ups-hero-image-wrap {
+  position: relative;
+}
+
+.ups-hero-image {
+  width: 100%;
+  height: 520px;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+
+.ups-hero-buttons {
+  display: flex;
+  gap: 1rem;
+}
+
+.ups-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 180px;
+  height: 56px;
+  padding: 0 32px;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-weight: 600;
+  border-radius: 14px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  border: 2px solid var(--primary);
+}
+
+.ups-btn-primary:hover {
+  opacity: 0.9;
+  box-shadow: 0 4px 12px rgba(0, 102, 204, 0.3);
+}
+
+/* About */
+.ups-about {
+  padding: 80px 0 60px;
+  background: var(--background);
+}
+
+.ups-about .section-label {
+  display: block;
+  margin-bottom: 1.5rem;
+}
+
+.ups-about-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.ups-about h2 {
+  font-size: 2.25rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--foreground);
+  margin: 0 0 1.25rem;
+}
+
+.ups-about p {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--muted-foreground);
+  margin-bottom: 1rem;
+}
+
+.ups-about p strong {
+  color: var(--foreground);
+}
+
+.ups-about-image {
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+
+/* What It Offers */
+.ups-offers {
+  padding: 60px 0 80px;
+  background: var(--muted);
+}
+
+.ups-offers-grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.ups-offers-image {
+  width: 100%;
+  height: 360px;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+.ups-offers h2 {
+  font-size: 1.875rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--foreground);
+  margin: 0.5rem 0 1.25rem;
+}
+
+.ups-section-subhead {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--foreground);
+  margin: 1.5rem 0 0.75rem;
+}
+
+.ups-checklist {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.625rem;
+  margin: 1.5rem 0;
+}
+
+.ups-check-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--foreground);
+}
+
+.ups-check-icon {
+  width: 28px;
+  height: 28px;
+  min-width: 28px;
+  border-radius: 50%;
+  background: var(--secondary-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--secondary);
+}
+
+/* What's Included */
+.ups-included {
+  padding: 80px 0;
+  background: var(--muted);
+}
+
+.section-subtitle {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--muted-foreground);
+  margin-top: 0.5rem;
+  max-width: 720px;
+}
+
+.ups-included-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+}
+
+.ups-included-card {
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 2rem;
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.ups-included-card:hover {
+  box-shadow: var(--shadow-md);
+  border-color: var(--primary);
+}
+
+.ups-included-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  background: var(--primary-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.25rem;
+  color: var(--primary);
+}
+
+.ups-included-card h3 {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--foreground);
+  margin-bottom: 0.625rem;
+}
+
+.ups-included-card p {
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--muted-foreground);
+}
+
+/* Types of UPS */
+.ups-types {
+  padding: 80px 0;
+  background: var(--background);
+}
+
+.ups-types-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+}
+
+.ups-type-card {
+  background: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 2rem;
+  text-align: center;
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.ups-type-card:hover {
+  box-shadow: var(--shadow-md);
+  border-color: var(--primary);
+}
+
+.ups-type-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--primary-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.25rem;
+  color: var(--primary);
+}
+
+.ups-type-card h3 {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--foreground);
+  margin-bottom: 0.625rem;
+}
+
+.ups-type-card p {
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--muted-foreground);
+}
+
+/* Brands */
+.ups-brands {
+  padding: 80px 0;
+  background: var(--muted);
+}
+
+.ups-brands-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+  margin-top: 2.5rem;
+}
+
+.ups-brand-logo-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 140px;
+  height: 80px;
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 20px;
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.ups-brand-logo-card:hover {
+  box-shadow: var(--shadow);
+  border-color: var(--primary);
+}
+
+.ups-brand-logo-card img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+/* Service Process */
+.ups-process {
+  padding: 80px 0;
+  background: var(--background);
+}
+
+.ups-process-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+}
+
+.ups-process-card {
+  background: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 2rem;
+  position: relative;
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.ups-process-card:hover {
+  box-shadow: var(--shadow-md);
+  border-color: var(--primary);
+}
+
+.ups-process-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.ups-process-card h3 {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--foreground);
+  margin-bottom: 0.625rem;
+}
+
+.ups-process-card p {
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--muted-foreground);
+}
+
+/* Why Choose Us */
+.ups-why {
+  padding: 80px 0;
+  background: var(--muted);
+}
+
+.ups-why-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+}
+
+.ups-why-card {
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 2rem;
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.ups-why-card:hover {
+  box-shadow: var(--shadow-md);
+  border-color: var(--primary);
+}
+
+.ups-why-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  background: var(--primary-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.25rem;
+  color: var(--primary);
+}
+
+.ups-why-card h3 {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--foreground);
+  margin-bottom: 0.625rem;
+}
+
+.ups-why-card p {
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--muted-foreground);
+}
+
+/* PAN India Coverage */
+.ups-coverage {
+  padding: 80px 0;
+  background: var(--background);
+}
+
+.ups-coverage-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+}
+
+.ups-coverage-card {
+  background: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.75rem;
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.ups-coverage-card:hover {
+  box-shadow: var(--shadow-md);
+  border-color: var(--primary);
+}
+
+.ups-coverage-region {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  margin-bottom: 0.75rem;
+  color: var(--primary);
+}
+
+.ups-coverage-region h3 {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--foreground);
+  margin: 0;
+}
+
+.ups-coverage-card p {
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  color: var(--muted-foreground);
+}
+
+/* FAQ */
+.ups-faq {
+  padding: 80px 0;
+  background: var(--muted);
+}
+
+.ups-faq-grid {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 800px;
+  margin: 2.5rem auto 0;
+}
+
+.ups-accordion {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* Final CTA */
+.ups-cta {
+  padding: 80px 0;
+  background: var(--primary);
+}
+
+.ups-cta-inner {
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.ups-cta h2 {
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 1rem;
+}
+
+.ups-cta p {
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.85);
+  margin-bottom: 2rem;
+}
+
+.ups-btn-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-width: 240px;
+  height: 56px;
+  padding: 0 32px;
+  background: #fff;
+  color: var(--primary);
+  font-weight: 600;
+  border-radius: 14px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  border: 2px solid #fff;
+}
+
+.ups-btn-cta:hover {
+  background: transparent;
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* Reveal animations */
+.ups-reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.ups-reveal.from-left {
+  transform: translateX(-40px);
+}
+
+.ups-reveal.from-right {
+  transform: translateX(40px);
+}
+
+.ups-reveal.visible {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+/* Responsive: 1024px */
+@media (max-width: 1024px) {
+  .ups-hero-grid,
+  .ups-about-grid,
+  .ups-offers-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .ups-hero-image,
+  .ups-about-image {
+    height: 400px;
+    position: static;
+  }
+
+  .ups-offers-image {
+    height: 320px;
+  }
+
+  .ups-included-grid,
+  .ups-why-grid,
+  .ups-process-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .ups-types-grid,
+  .ups-coverage-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .ups-faq-grid {
+    max-width: 100%;
+  }
+}
+
+/* Responsive: 768px */
+@media (max-width: 768px) {
+  .ups-page {
+    padding-top: 70px;
+  }
+
+  .ups-hero h1 {
+    font-size: 1.75rem;
+  }
+
+  .ups-hero-image,
+  .ups-about-image {
+    height: 320px;
+  }
+
+  .ups-offers-image {
+    height: 240px;
+  }
+
+  .ups-hero-usps {
+    grid-template-columns: 1fr;
+  }
+
+  .ups-included-grid,
+  .ups-why-grid,
+  .ups-process-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ups-types-grid,
+  .ups-coverage-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Responsive: 480px */
+@media (max-width: 480px) {
+  .ups-about,
+  .ups-offers {
+    padding: 60px 0;
+  }
+
+  .ups-about h2 {
+    font-size: 1.75rem;
+  }
+
+  .ups-checklist {
+    grid-template-columns: 1fr;
+  }
+
+  .ups-included,
+  .ups-types,
+  .ups-brands,
+  .ups-process,
+  .ups-why,
+  .ups-coverage,
+  .ups-faq,
+  .ups-cta {
+    padding: 60px 0;
+  }
+
+  .accordion-trigger {
+    padding: 1rem 1.25rem;
+  }
+
+  .accordion-body {
+    padding: 0 1.25rem 1rem;
+  }
+}
