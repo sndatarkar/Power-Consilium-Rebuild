@@ -42,7 +42,7 @@ function BlogIndex() {
             {currentBlogs.map((blog) => (
               <Link to={`/blog/${blog.id}`} className="blog-card" key={blog.id}>
                 <div className="blog-card-image-wrap">
-                  <img src={blog.image} alt={blog.title} className="blog-card-image" loading="lazy" />
+                  <img src={blog.image} alt={blog.imageAlt || blog.title} className="blog-card-image" loading="lazy" />
                 </div>
                 <div className="blog-card-body">
                   <span className="blog-card-category">{blog.category}</span>

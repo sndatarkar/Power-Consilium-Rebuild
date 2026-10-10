@@ -95,6 +95,33 @@ const industrialUpsTocItems = [
   { id: 'conclusion', label: 'Conclusion' },
 ];
 
+const fridgeStabilizerTocItems = [
+  { id: 'overview', label: 'Introduction' },
+  { id: 'what-is-voltage-stabilizer', label: 'What Is a Fridge Stabilizer?' },
+  { id: 'does-fridge-need-stabilizer', label: 'Does Your Fridge Need One?' },
+  { id: 'why-important', label: 'Why Is It Important?' },
+  { id: 'how-to-choose', label: 'How to Choose' },
+  { id: 'inverter-fridge', label: 'Inverter Refrigerators' },
+  { id: 'features-table', label: 'Features at a Glance' },
+  { id: 'common-mistakes', label: 'Common Mistakes' },
+  { id: 'mumbai-thane', label: 'In Mumbai & Thane' },
+  { id: 'faq', label: 'FAQ' },
+  { id: 'conclusion', label: 'Conclusion' },
+];
+
+const hybridSolarTocItems = [
+  { id: 'overview', label: 'Introduction' },
+  { id: 'what-is-hybrid-solar-inverter', label: 'What Is a Hybrid Solar Inverter?' },
+  { id: 'how-it-works', label: 'How It Works' },
+  { id: 'benefits', label: 'Key Benefits' },
+  { id: 'comparison', label: 'Hybrid vs Traditional' },
+  { id: 'how-to-choose', label: 'How to Choose' },
+  { id: 'applications', label: 'Applications in India' },
+  { id: 'cost-factors', label: 'Cost Factors' },
+  { id: 'faq', label: 'FAQ' },
+  { id: 'conclusion', label: 'Conclusion' },
+];
+
 function BlogDetail() {
   const { blogId } = useParams();
   const blog = getBlogById(blogId);
@@ -113,7 +140,9 @@ function BlogDetail() {
   const isUpsBrands = blogId === 'ups-brands-in-india-top-manufacturers-brands';
   const isOnlineVsOffline = blogId === 'online-vs-offline-ups-key-differences';
   const isIndustrialUps = blogId === 'industrial-ups-types-applications-brands';
-  const tocItems = isUpsRental ? upsRentalTocItems : isUpsBrands ? upsBrandsTocItems : isOnlineVsOffline ? onlineVsOfflineTocItems : isIndustrialUps ? industrialUpsTocItems : defaultTocItems;
+  const isFridgeStabilizer = blogId === 'voltage-stabilizer-for-fridge';
+  const isHybridSolar = blogId === 'hybrid-solar-inverter';
+  const tocItems = isUpsRental ? upsRentalTocItems : isUpsBrands ? upsBrandsTocItems : isOnlineVsOffline ? onlineVsOfflineTocItems : isIndustrialUps ? industrialUpsTocItems : isFridgeStabilizer ? fridgeStabilizerTocItems : isHybridSolar ? hybridSolarTocItems : defaultTocItems;
 
   const handleScroll = useCallback(() => {
     const total = document.documentElement.scrollHeight - window.innerHeight;
@@ -156,6 +185,72 @@ function BlogDetail() {
       document.title = 'Power Consilium System | UPS Solutions & AMC Services Pan India';
     };
   }, [isIndustrialUps]);
+
+  useEffect(() => {
+    if (!isFridgeStabilizer) return;
+    document.title = 'Voltage Stabilizer for Fridge: Buying Guide India';
+    const upsertMeta = (attr, key, content) => {
+      const selector = `meta[${attr}="${key}"]`;
+      let el = document.head.querySelector(selector);
+      if (!el) {
+        el = document.createElement('meta');
+        el.setAttribute(attr, key);
+        document.head.appendChild(el);
+      }
+      el.setAttribute('content', content);
+    };
+    upsertMeta('name', 'description', 'Learn how to choose a voltage stabilizer for fridge use in India. Explore key features, voltage protection, sizing tips and expert guidance.');
+    upsertMeta('property', 'og:title', 'Voltage Stabilizer for Fridge: Buying Guide India');
+    upsertMeta('property', 'og:description', 'Learn how to choose a voltage stabilizer for fridge use in India. Explore key features, voltage protection, sizing tips and expert guidance.');
+    upsertMeta('property', 'og:url', 'https://www.powerconsilium.com/voltage-stabilizer-for-fridge');
+    upsertMeta('property', 'og:type', 'article');
+
+    let canonical = document.head.querySelector('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement('link');
+      canonical.setAttribute('rel', 'canonical');
+      document.head.appendChild(canonical);
+    }
+    canonical.setAttribute('href', 'https://www.powerconsilium.com/voltage-stabilizer-for-fridge');
+
+    return () => {
+      document.title = 'Power Consilium System | UPS Solutions & AMC Services Pan India';
+      if (canonical) canonical.remove();
+    };
+  }, [isFridgeStabilizer]);
+
+  useEffect(() => {
+    if (!isHybridSolar) return;
+    document.title = 'Hybrid Solar Inverter: Benefits & Buying Guide';
+    const upsertMeta = (attr, key, content) => {
+      const selector = `meta[${attr}="${key}"]`;
+      let el = document.head.querySelector(selector);
+      if (!el) {
+        el = document.createElement('meta');
+        el.setAttribute(attr, key);
+        document.head.appendChild(el);
+      }
+      el.setAttribute('content', content);
+    };
+    upsertMeta('name', 'description', 'Learn how a hybrid solar inverter works, its benefits, battery backup options, cost factors and how to choose the right system for your home or business.');
+    upsertMeta('property', 'og:title', 'Hybrid Solar Inverter: Benefits & Buying Guide');
+    upsertMeta('property', 'og:description', 'Learn how a hybrid solar inverter works, its benefits, battery backup options, cost factors and how to choose the right system for your home or business.');
+    upsertMeta('property', 'og:url', 'https://www.powerconsilium.com/hybrid-solar-inverter');
+    upsertMeta('property', 'og:type', 'article');
+
+    let canonical = document.head.querySelector('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement('link');
+      canonical.setAttribute('rel', 'canonical');
+      document.head.appendChild(canonical);
+    }
+    canonical.setAttribute('href', 'https://www.powerconsilium.com/hybrid-solar-inverter');
+
+    return () => {
+      document.title = 'Power Consilium System | UPS Solutions & AMC Services Pan India';
+      if (canonical) canonical.remove();
+    };
+  }, [isHybridSolar]);
 
   const scrollToSection = (id) => {
     const el = document.getElementById(id);
@@ -226,7 +321,29 @@ function BlogDetail() {
     { q: 'Do industrial UPS systems require regular maintenance?', a: 'Yes. Regular inspection, testing, and battery checks can help identify potential problems and maintain system performance. Maintenance requirements depend on the UPS technology and operating environment.' },
   ];
 
-  const faqs = isUpsRental ? upsRentalFaqs : isUpsBrands ? upsBrandsFaqs : isOnlineVsOffline ? onlineVsOfflineFaqs : isIndustrialUps ? industrialUpsFaqs : defaultFaqs;
+  const fridgeStabilizerFaqs = [
+    { q: 'Which voltage stabilizer is best for a fridge?', a: 'The best stabilizer is one that matches your refrigerator\'s electrical requirements and local voltage conditions. Look for a suitable input voltage range, adequate capacity, high- and low-voltage cut-off protection, a time-delay feature and a reliable warranty.' },
+    { q: 'Is a voltage stabilizer necessary for every refrigerator?', a: 'No. Some refrigerators have built-in voltage protection or support stabilizer-free operation. Check the manufacturer\'s recommendations and the voltage conditions at your home before purchasing an external stabilizer.' },
+    { q: 'Can a voltage stabilizer protect a fridge from power surges?', a: 'A stabilizer with appropriate high-voltage cut-off protection can disconnect power when voltage exceeds its specified limits. However, not all stabilizers provide comprehensive protection against fast or high-energy surges. Additional surge protection may be needed depending on the installation.' },
+    { q: 'Does an inverter fridge need a stabilizer?', a: 'Not necessarily. Some inverter refrigerators operate safely within a wide voltage range without an external stabilizer. Check the exact model specifications and local supply conditions before deciding.' },
+    { q: 'Why is a time-delay feature important in a fridge stabilizer?', a: 'A time-delay feature postpones power restoration after an interruption. This allows time for the compressor\'s refrigerant pressure to equalise before restarting.' },
+    { q: 'How do I select the right stabilizer capacity for my refrigerator?', a: 'Check the refrigerator\'s rated electrical requirements, compressor starting demand and the stabilizer manufacturer\'s compatibility chart. Consult a qualified electrician or the appliance manufacturer if you are unsure.' },
+    { q: 'Can I use one stabilizer for a refrigerator and other appliances?', a: 'Only if the stabilizer is specifically suitable for the combined load and starting requirements of all connected appliances. Using separate, appropriately rated protection devices is often the safer option.' },
+    { q: 'Where can I get power protection advice in Mumbai?', a: 'You can contact Power Consilium System in the Mumbai region for enquiries about its power infrastructure services. Confirm directly whether it offers the specific domestic refrigerator stabilizer or installation service you require.' },
+  ];
+
+  const hybridSolarFaqs = [
+    { q: 'What is a hybrid solar inverter used for?', a: 'A hybrid solar inverter manages electricity from solar panels, compatible batteries and the grid. It can help maximise solar energy use and provide backup power when the system supports it.' },
+    { q: 'Can a hybrid solar inverter work without a battery?', a: 'Some hybrid inverters can operate without a battery, while others require one or have limited functionality without storage. Check the manufacturer\'s specifications before purchasing.' },
+    { q: 'Does a hybrid solar inverter work during a power cut?', a: 'It can provide backup power if the inverter supports this function and has the necessary battery and backup installation. Not all hybrid inverters provide backup automatically.' },
+    { q: 'Is a hybrid solar inverter suitable for commercial buildings?', a: 'Yes. Hybrid systems can be designed for suitable commercial applications. The inverter capacity, battery storage and backup circuits must match the building\'s energy requirements.' },
+    { q: 'How long can a hybrid solar inverter provide backup power?', a: 'Backup duration depends on usable battery capacity, connected load, inverter efficiency and battery condition. Higher loads generally consume stored energy more quickly.' },
+    { q: 'Is a hybrid solar inverter better than a normal inverter?', a: 'A hybrid solar inverter is useful when you need solar integration, compatible battery storage and potentially backup power. A conventional inverter may be more suitable when battery storage is not required.' },
+    { q: 'Does a hybrid solar inverter reduce electricity bills?', a: 'It can reduce grid electricity consumption by supplying solar power and, where configured, using stored energy later. Actual savings depend on system design, usage patterns, tariffs and local electricity regulations.' },
+    { q: 'What maintenance does a hybrid solar inverter require?', a: 'Maintenance may include checking system alerts, reviewing electrical connections, inspecting ventilation and monitoring battery condition according to manufacturer guidance. Periodic professional inspections are recommended.' },
+  ];
+
+  const faqs = isUpsRental ? upsRentalFaqs : isUpsBrands ? upsBrandsFaqs : isOnlineVsOffline ? onlineVsOfflineFaqs : isIndustrialUps ? industrialUpsFaqs : isFridgeStabilizer ? fridgeStabilizerFaqs : isHybridSolar ? hybridSolarFaqs : defaultFaqs;
 
   return (
     <div className="blog-page blog-detail-page">
@@ -272,7 +389,7 @@ function BlogDetail() {
           </header>
 
           <figure className="detail-hero-figure">
-            <img src={blog.image} alt={blog.title} className="detail-hero-img" />
+            <img src={blog.image} alt={blog.imageAlt || blog.title} className="detail-hero-img" />
           </figure>
 
           {isUpsRental ? (
@@ -1283,6 +1400,321 @@ function BlogDetail() {
                 <p>Power Consilium provides UPS supply, service, rental, and maintenance solutions for different commercial and industrial requirements.</p>
               </section>
             </>
+          ) : isFridgeStabilizer ? (
+            <>
+              {/* Voltage Stabilizer for Fridge Article */}
+              <section id="overview" className="detail-section">
+                <p className="detail-lead">A refrigerator is an essential appliance in every home. It runs throughout the day to keep food fresh and beverages cool. However, frequent voltage fluctuations, sudden power interruptions and unstable electricity supply can affect its performance and electrical components.</p>
+                <p>A voltage stabilizer for fridge helps regulate incoming voltage and provides protection when the electricity supply moves outside the stabilizer's operating range. It can be especially useful in areas where voltage fluctuations are frequent.</p>
+                <p>But does every refrigerator need an external stabilizer? What features should you check before buying one? And how do you choose the right stabilizer for your refrigerator?</p>
+                <p>In this guide, we explain everything you need to know to make an informed decision.</p>
+              </section>
+
+              <section id="what-is-voltage-stabilizer" className="detail-section">
+                <h2>What Is a Voltage Stabilizer for a Fridge?</h2>
+                <p>A voltage stabilizer for a refrigerator is an electrical device that helps maintain a suitable voltage supply to the appliance. Depending on its design, it can increase or decrease voltage within its operating range and disconnect power when voltage becomes unsafe.</p>
+                <p>It helps protect sensitive electrical components, including the compressor and electronic control board, from certain voltage-related problems.</p>
+                <p>For households in Mumbai, Thane, Navi Mumbai and other parts of Maharashtra, checking local voltage conditions can help determine whether an external stabilizer is necessary.</p>
+              </section>
+
+              <section id="does-fridge-need-stabilizer" className="detail-section">
+                <h2>Does a Refrigerator Need a Voltage Stabilizer?</h2>
+                <p><strong>Answer: Not every refrigerator needs an external voltage stabilizer.</strong> The requirement depends on the refrigerator model, its approved operating voltage range and the quality of the electricity supply in your area.</p>
+                <p>Modern refrigerators may include built-in voltage protection or stabilizer-free operation. However, these features have specific operating limits and do not guarantee protection against every electrical fault or surge.</p>
+                <p>Consider an external stabilizer if:</p>
+                <ul className="detail-list">
+                  <li>Your area frequently experiences high or low voltage.</li>
+                  <li>Your refrigerator switches off unexpectedly during voltage fluctuations.</li>
+                  <li>The manufacturer recommends an external stabilizer.</li>
+                  <li>Your local power supply regularly falls outside the refrigerator's specified operating range.</li>
+                </ul>
+                <p>Always check the user manual or contact the refrigerator manufacturer before purchasing an additional stabilizer.</p>
+              </section>
+
+              <section id="why-important" className="detail-section">
+                <h2>Why Is a Voltage Stabilizer Important for a Refrigerator?</h2>
+                <p>Voltage fluctuations can affect refrigerator performance in several ways.</p>
+
+                <h3>1. Helps Protect the Compressor</h3>
+                <p>The compressor is responsible for circulating refrigerant and maintaining cooling. Operating outside the recommended voltage range can affect its performance and may contribute to electrical stress.</p>
+                <p>A compatible stabilizer helps maintain suitable voltage within its specified operating range.</p>
+
+                <h3>2. Supports Electronic Component Protection</h3>
+                <p>Modern refrigerators often use electronic control boards, sensors and digital displays. Sudden voltage changes can affect these components.</p>
+                <p>A stabilizer with appropriate high- and low-voltage cut-off protection can disconnect the appliance when the supply exceeds its operating limits.</p>
+
+                <h3>3. Provides Restart Delay Protection</h3>
+                <p>After a power interruption, a refrigerator compressor may require time before restarting safely.</p>
+                <p>A stabilizer with a time-delay feature can prevent immediate power restoration, allowing the compressor pressure to equalise before restarting.</p>
+
+                <h3>4. Helps Maintain Reliable Operation</h3>
+                <p>Stable voltage within the refrigerator's approved range helps it operate as intended. However, a stabilizer cannot correct every electrical problem or replace proper appliance maintenance.</p>
+              </section>
+
+              <section id="how-to-choose" className="detail-section">
+                <h2>How to Choose the Best Voltage Stabilizer for a Fridge</h2>
+                <p>Choosing the right stabilizer involves more than comparing prices. Check the following features before making a purchase.</p>
+
+                <h3>1. Check the Voltage Range</h3>
+                <p>The input voltage range tells you the minimum and maximum voltage at which the stabilizer is designed to operate.</p>
+                <p>Choose a model that suits the voltage conditions in your area. If voltage drops significantly during peak demand, a wider operating range may be necessary.</p>
+
+                <h3>2. Select the Correct Capacity</h3>
+                <p>The stabilizer must support your refrigerator's electrical requirements, including the higher current needed when the compressor starts.</p>
+                <p>Check the refrigerator's specifications and the stabilizer manufacturer's compatibility recommendations. Do not select a model based only on refrigerator capacity in litres.</p>
+
+                <h3>3. Look for High- and Low-Voltage Cut-Off</h3>
+                <p>These safety features disconnect the appliance when voltage rises above or falls below the stabilizer's specified limits.</p>
+                <p>They provide an additional layer of protection during severe voltage fluctuations.</p>
+
+                <h3>4. Choose a Stabilizer with a Time Delay</h3>
+                <p>A time-delay system helps prevent the refrigerator compressor from restarting immediately after a power interruption.</p>
+                <p>This feature is particularly useful in locations that experience frequent power cuts.</p>
+
+                <h3>5. Check Warranty and Safety Standards</h3>
+                <p>Before purchasing, review the warranty, manufacturer specifications, safety certifications and after-sales support.</p>
+                <p>Choose a product suitable for your refrigerator rather than relying only on brand popularity or promotional claims.</p>
+              </section>
+
+              <section id="inverter-fridge" className="detail-section">
+                <h2>Do Inverter Refrigerators Need a Voltage Stabilizer?</h2>
+                <p>Not always.</p>
+                <p>Some inverter refrigerators are designed to operate across a wider voltage range and may offer stabilizer-free operation. However, this feature varies by model and manufacturer.</p>
+                <p>An inverter compressor primarily adjusts its operating speed according to cooling demand. Inverter technology alone does not mean that every voltage fluctuation or electrical surge is covered.</p>
+                <p>Before purchasing an external stabilizer:</p>
+                <ul className="detail-list">
+                  <li>Check the refrigerator's rated voltage range.</li>
+                  <li>Read the manufacturer's stabilizer recommendations.</li>
+                  <li>Assess the voltage conditions at your home.</li>
+                  <li>Seek professional advice if the supply is unstable.</li>
+                </ul>
+                <p>For example, Samsung states that certain refrigerator models support stabilizer-free operation within a specified voltage range. This should not be assumed for every refrigerator. <a href="https://www.samsung.com/in/support/home-appliances/stabilizer-free-operation-in-samsung-refrigerator/" className="detail-inline-link" target="_blank" rel="noopener noreferrer">Read Samsung's official guidance</a>.</p>
+              </section>
+
+              <section id="features-table" className="detail-section">
+                <h2>Voltage Stabilizer for Fridge: Important Features at a Glance</h2>
+                <div className="detail-table-wrap">
+                  <table className="detail-table">
+                    <thead>
+                      <tr>
+                        <th>Feature</th>
+                        <th>Why It Matters</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>Suitable input voltage range</td>
+                        <td>Matches local electricity conditions</td>
+                      </tr>
+                      <tr>
+                        <td>Correct capacity</td>
+                        <td>Supports the refrigerator's electrical load</td>
+                      </tr>
+                      <tr>
+                        <td>High-voltage cut-off</td>
+                        <td>Disconnects power when voltage is too high</td>
+                      </tr>
+                      <tr>
+                        <td>Low-voltage cut-off</td>
+                        <td>Disconnects power when voltage is too low</td>
+                      </tr>
+                      <tr>
+                        <td>Time-delay system</td>
+                        <td>Helps protect the compressor during restart</td>
+                      </tr>
+                      <tr>
+                        <td>Warranty and support</td>
+                        <td>Helps with servicing and product issues</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+
+              <section id="common-mistakes" className="detail-section">
+                <h2>Common Mistakes to Avoid When Buying a Fridge Stabilizer</h2>
+                <p>Avoid these common mistakes when selecting a voltage stabilizer.</p>
+                <ul className="detail-list">
+                  <li><strong>Ignoring the refrigerator manual:</strong> Some models do not require an external stabilizer under normal operating conditions.</li>
+                  <li><strong>Choosing the wrong capacity:</strong> An undersized stabilizer may not support compressor starting requirements.</li>
+                  <li><strong>Ignoring voltage fluctuations:</strong> A model with an unsuitable input range may not work effectively in your area.</li>
+                  <li><strong>Overlooking safety features:</strong> Check for suitable cut-off protection and a restart delay.</li>
+                  <li><strong>Assuming a stabilizer solves every power problem:</strong> It does not replace proper earthing, safe wiring or dedicated surge protection where required.</li>
+                </ul>
+              </section>
+
+              <section id="mumbai-thane" className="detail-section">
+                <h2>Voltage Stabilizer for Fridge in Mumbai and Thane</h2>
+                <p>Voltage conditions can vary between residential areas, commercial buildings and individual electrical installations. Customers in Mumbai, Mira Road, Thane and Navi Mumbai should assess their actual supply conditions before selecting a stabilizer.</p>
+                <p>For businesses and facilities that require broader power protection, Power Consilium System provides power infrastructure services, including UPS maintenance, repairs and energy and power audits. These services are relevant to commercial and industrial power requirements; availability of a specific domestic refrigerator stabilizer should be confirmed directly with the company.</p>
+                <p>When evaluating a power protection solution, consider the equipment specifications, operating conditions, safety requirements and available technical support.</p>
+                <p>Looking for power protection guidance? Contact Power Consilium System to discuss your requirements and confirm the appropriate solution for your application.</p>
+              </section>
+            </>
+          ) : isHybridSolar ? (
+            <>
+              {/* Hybrid Solar Inverter Article */}
+              <section id="overview" className="detail-section">
+                <p className="detail-lead">Solar energy is becoming an increasingly practical option for homes and businesses looking to manage electricity costs and improve energy reliability. However, solar panels alone may not meet every power requirement, especially when sunlight is unavailable or the electricity supply is interrupted.</p>
+                <p>A hybrid solar inverter offers a flexible solution by combining solar power generation, battery storage and grid electricity management in one system. Depending on its features and configuration, it can help users make better use of solar energy, store excess electricity and maintain power to selected appliances during outages.</p>
+                <p>Whether you are planning a solar installation for your home, office or commercial facility, understanding how a hybrid solar inverter works can help you choose the right system for your energy requirements.</p>
+              </section>
+
+              <section id="what-is-hybrid-solar-inverter" className="detail-section">
+                <h2>What Is a Hybrid Solar Inverter?</h2>
+                <p>A hybrid solar inverter is a device that manages electricity generated by solar panels, stored in batteries and supplied by the utility grid. It converts the direct current (DC) generated by solar panels into alternating current (AC), which most household and commercial electrical equipment uses.</p>
+                <p>Unlike a conventional grid-tied solar inverter, a hybrid model can support battery storage as part of the same system. Depending on the model, it may also manage battery charging, grid import and backup power.</p>
+                <p>A typical hybrid solar system includes:</p>
+                <ul className="detail-list">
+                  <li><strong>Solar panels:</strong> Generate electricity from sunlight.</li>
+                  <li><strong>Hybrid inverter:</strong> Converts electricity and manages available power sources.</li>
+                  <li><strong>Battery storage:</strong> Stores energy for later use, where supported.</li>
+                  <li><strong>Grid connection:</strong> Supplies additional electricity when required.</li>
+                  <li><strong>Electrical loads:</strong> Appliances, office equipment or other connected systems that consume power.</li>
+                </ul>
+                <p>The exact capabilities depend on the inverter model, battery compatibility and installation design.</p>
+              </section>
+
+              <section id="how-it-works" className="detail-section">
+                <h2>How Does a Hybrid Solar Inverter Work?</h2>
+                <p>A hybrid solar inverter manages electricity according to solar generation, battery charge levels, connected loads and the system's operating settings.</p>
+
+                <h3>1. During Daylight Hours</h3>
+                <p>Solar panels generate electricity when sunlight is available. The inverter converts this energy into usable AC power to run connected appliances or equipment.</p>
+                <p>If solar generation exceeds current consumption, the surplus energy may be used to charge the battery or exported to the grid, depending on the system configuration and applicable regulations.</p>
+
+                <h3>2. During the Evening or at Night</h3>
+                <p>When solar panels stop generating sufficient electricity, the system may use stored battery energy to power connected loads. If the battery is depleted or the demand exceeds available power, the grid can supply the remaining electricity when available.</p>
+
+                <h3>3. During a Power Cut</h3>
+                <p>A compatible hybrid inverter with an appropriately configured backup output and battery can supply power to selected loads during a grid outage.</p>
+                <p>However, not every hybrid inverter provides backup power automatically. The model must support backup operation, and the installation must include the required battery, switching arrangements and electrical protection.</p>
+
+                <h3>4. When Solar Generation Is Low</h3>
+                <p>During cloudy weather or periods of high electricity demand, the inverter can manage available solar energy, battery power and grid electricity according to its settings and capabilities.</p>
+                <p>This flexibility makes a hybrid solar inverter useful for applications where energy management and backup power are important.</p>
+              </section>
+
+              <section id="benefits" className="detail-section">
+                <h2>Key Benefits of a Hybrid Solar Inverter</h2>
+
+                <h3>1. Better Use of Solar Energy</h3>
+                <p>A hybrid system can store excess solar electricity in a compatible battery instead of relying entirely on immediate consumption. This stored energy can then be used when solar generation decreases.</p>
+
+                <h3>2. Backup Power During Electricity Interruptions</h3>
+                <p>When configured for backup operation, a hybrid solar inverter can keep selected appliances or equipment running during a power cut. The duration depends on battery capacity, connected load and system efficiency.</p>
+
+                <h3>3. Potential Reduction in Electricity Bills</h3>
+                <p>Using solar electricity directly and consuming stored solar energy later can reduce dependence on grid electricity. Actual savings depend on electricity tariffs, consumption patterns, system size, battery losses and local net-metering rules.</p>
+
+                <h3>4. Flexible Energy Management</h3>
+                <p>Hybrid inverters can manage different power sources according to programmed settings. Some models offer monitoring features that help users understand solar generation, battery charge and electricity consumption.</p>
+
+                <h3>5. Suitable for Different Applications</h3>
+                <p>Depending on capacity and design, hybrid solar inverters can support residential properties, offices, shops and selected commercial facilities.</p>
+                <p>For larger industrial installations, the inverter and battery system must be designed according to the site's electrical load, operational requirements and backup priorities.</p>
+              </section>
+
+              <section id="comparison" className="detail-section">
+                <h2>Hybrid Solar Inverter vs. Traditional Solar Inverter</h2>
+                <p>Understanding the differences between inverter types helps determine which option suits your requirements.</p>
+                <div className="detail-table-wrap">
+                  <table className="detail-table">
+                    <thead>
+                      <tr>
+                        <th>Feature</th>
+                        <th>Grid-Tied Solar Inverter</th>
+                        <th>Hybrid Solar Inverter</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>Converts solar power into AC</td>
+                        <td>Yes</td>
+                        <td>Yes</td>
+                      </tr>
+                      <tr>
+                        <td>Supports battery storage</td>
+                        <td>Usually requires additional compatible equipment</td>
+                        <td>Supported by compatible models</td>
+                      </tr>
+                      <tr>
+                        <td>Uses grid electricity</td>
+                        <td>Yes</td>
+                        <td>Yes, depending on configuration</td>
+                      </tr>
+                      <tr>
+                        <td>Provides backup during a grid outage</td>
+                        <td>Generally no</td>
+                        <td>Possible with suitable backup configuration</td>
+                      </tr>
+                      <tr>
+                        <td>System complexity</td>
+                        <td>Usually simpler</td>
+                        <td>Generally more complex</td>
+                      </tr>
+                      <tr>
+                        <td>Best suited for</td>
+                        <td>Solar generation without battery backup</td>
+                        <td>Solar generation with battery storage and potential backup</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p><strong>Which is better?</strong></p>
+                <p>A grid-tied inverter may be suitable if your main objective is to generate solar electricity and reduce grid consumption. A hybrid solar inverter is worth considering when battery storage and backup capability are also important.</p>
+              </section>
+
+              <section id="how-to-choose" className="detail-section">
+                <h2>How to Choose the Right Hybrid Solar Inverter</h2>
+                <p>Selecting an inverter involves more than comparing prices or advertised capacity. Consider the following factors before purchasing.</p>
+
+                <h3>1. Calculate Your Power Requirements</h3>
+                <p>Identify the appliances or equipment you want to operate and estimate their total electrical demand. Consider both running power and starting requirements for equipment such as motors, pumps and compressors.</p>
+                <p>For commercial facilities, assess peak demand and which critical loads must remain operational during an outage.</p>
+
+                <h3>2. Choose the Correct Inverter Capacity</h3>
+                <p>The inverter should support the expected connected load without exceeding its rated output. Check continuous power, surge capacity and any limits on backup output.</p>
+                <p>A qualified installer can help determine the appropriate capacity based on your load profile.</p>
+
+                <h3>3. Check Battery Compatibility</h3>
+                <p>Not every hybrid inverter supports every battery type. Verify the supported battery chemistry, operating voltage, communication protocol and charging limits.</p>
+                <p>Battery capacity should be selected according to the energy required during backup and the expected duration of an outage.</p>
+
+                <h3>4. Review Solar Panel Compatibility</h3>
+                <p>Check the inverter's maximum solar input capacity, MPPT voltage range, maximum input current and the number of supported solar strings.</p>
+                <p>These specifications help ensure that the solar array operates within the inverter's permitted limits.</p>
+
+                <h3>5. Compare Efficiency and Monitoring Features</h3>
+                <p>Review the manufacturer's efficiency specifications, monitoring options, warranty coverage and service arrangements. Remote monitoring can be useful for identifying changes in generation, battery performance or system operation.</p>
+
+                <h3>6. Consider Installation and Maintenance</h3>
+                <p>Proper installation is essential for safe and reliable operation. The system should include suitable electrical protection, earthing, isolation and ventilation as required by the equipment manufacturer and applicable electrical standards.</p>
+              </section>
+
+              <section id="applications" className="detail-section">
+                <h2>Applications of Hybrid Solar Inverters in India</h2>
+                <p>Hybrid solar inverters can support a range of applications, depending on the system's capacity and configuration.</p>
+                <p><strong>Residential properties:</strong> Homes can use solar energy during the day and stored energy later, while maintaining backup for selected appliances where supported.</p>
+                <p><strong>Offices and commercial buildings:</strong> Businesses can evaluate hybrid systems to manage electricity consumption and support selected critical loads during interruptions.</p>
+                <p><strong>Retail stores:</strong> Shops can use solar power to operate suitable equipment and may use battery backup for essential lighting, networking or other selected loads.</p>
+                <p><strong>Industrial facilities:</strong> Larger installations may use appropriately engineered solar and storage systems to support specific loads. Heavy industrial equipment requires careful load assessment and system design.</p>
+                <p>For commercial applications, a site assessment is useful to understand energy consumption, available installation space, backup requirements and expected system performance.</p>
+              </section>
+
+              <section id="cost-factors" className="detail-section">
+                <h2>What Affects the Cost of a Hybrid Solar Inverter System?</h2>
+                <p>The total cost varies according to the inverter, battery and installation requirements. Important factors include:</p>
+                <ul className="detail-list">
+                  <li><strong>Inverter capacity:</strong> Higher power requirements may need a larger system.</li>
+                  <li><strong>Battery capacity:</strong> Longer backup durations generally require more storage.</li>
+                  <li><strong>Solar panel capacity:</strong> The number and rating of panels affect the overall system cost.</li>
+                  <li><strong>Installation complexity:</strong> Wiring, electrical protection and site conditions influence installation requirements.</li>
+                  <li><strong>Monitoring and additional equipment:</strong> Energy meters, backup distribution panels and other accessories may add to the total cost.</li>
+                </ul>
+                <p>For an accurate estimate, obtain a quotation based on your actual load, desired backup duration, available solar installation area and equipment requirements. Avoid selecting a system based only on the lowest upfront price.</p>
+              </section>
+            </>
           ) : (
             <>
               {/* Default Article */}
@@ -1506,6 +1938,28 @@ function BlogDetail() {
                   <a href="/#contact" className="detail-cta-link">Contact our team <ArrowRight size={16} /></a>
                 </div>
               </>
+            ) : isFridgeStabilizer ? (
+              <>
+                <h2>Conclusion</h2>
+                <p>Choosing the right voltage stabilizer for fridge use starts with understanding your refrigerator's electrical requirements and the quality of your local power supply. Features such as a suitable voltage range, correct capacity, cut-off protection and restart delay can help improve protection against voltage-related issues.</p>
+                <p>Remember that an external stabilizer is not necessary for every refrigerator. Always follow the manufacturer's recommendations and choose a compatible product for your needs.</p>
+                <p>For power protection and infrastructure-related enquiries in Mumbai and surrounding areas, contact Power Consilium System to discuss the services it offers and identify the appropriate next step.</p>
+                <div className="detail-cta-inline">
+                  <p>Looking for power protection guidance? Talk to Power Consilium System.</p>
+                  <a href="/#contact" className="detail-cta-link">Contact our team <ArrowRight size={16} /></a>
+                </div>
+              </>
+            ) : isHybridSolar ? (
+              <>
+                <h2>Conclusion</h2>
+                <p>A hybrid solar inverter combines solar energy conversion, battery storage and grid power management in a flexible system. It can help households and businesses use more of their generated solar electricity and provide backup for selected loads when configured appropriately.</p>
+                <p>Before choosing a system, assess your electricity consumption, inverter capacity, battery requirements, solar input specifications and installation conditions. A properly designed system can offer a practical approach to energy management and power reliability.</p>
+                <p>For commercial power infrastructure or energy assessment requirements, contact Power Consilium System to discuss its available services and confirm whether it can support your specific hybrid solar project.</p>
+                <div className="detail-cta-inline">
+                  <p>Planning a hybrid solar installation? Talk to Power Consilium System.</p>
+                  <a href="/#contact" className="detail-cta-link">Contact our team <ArrowRight size={16} /></a>
+                </div>
+              </>
             ) : (
               <>
                 <h2>Conclusion</h2>
@@ -1546,7 +2000,7 @@ function BlogDetail() {
               .map((b) => (
                 <Link to={`/blog/${b.id}`} className="blog-card" key={b.id}>
                   <div className="blog-card-image-wrap">
-                    <img src={b.image} alt={b.title} className="blog-card-image" loading="lazy" />
+                    <img src={b.image} alt={b.imageAlt || b.title} className="blog-card-image" loading="lazy" />
                   </div>
                   <div className="blog-card-body">
                     <span className="blog-card-category">{b.category}</span>

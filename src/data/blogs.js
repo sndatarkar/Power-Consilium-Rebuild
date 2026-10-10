@@ -16,7 +16,7 @@ export const blogs = [
     title: 'UPS Brands in India: A Guide to Leading UPS Manufacturers',
     excerpt: 'A reliable UPS system plays an important role in protecting equipment from power interruptions, voltage fluctuations and unexpected outages. With multiple UPS brands in India offering different technologies, capacities and applications, choosing the right system requires more than simply comparing prices.',
     image: '/images/service-installation.jpg',
-    date: '2025-07-20',
+    date: '2025-08-15',
     readTime: '15 min read',
     category: 'UPS Technology',
     content: '',
@@ -27,7 +27,7 @@ export const blogs = [
     title: 'Online UPS vs Offline UPS: Key Differences and How to Choose',
     excerpt: 'A detailed comparison of online and offline UPS systems, covering power quality, transfer time, efficiency, applications, and how to choose the right system for your business.',
     image: '/images/service-inspection.jpg',
-    date: '2025-04-10',
+    date: '2025-08-20',
     readTime: '14 min read',
     category: 'UPS Technology',
     content: '',
@@ -38,41 +38,33 @@ export const blogs = [
     title: 'Industrial UPS: Types, Applications, Brands & How to Choose the Right System',
     excerpt: 'Learn about industrial UPS systems, types, applications, leading brands and key factors for choosing reliable backup power for industrial operations.',
     image: '/images/products/industrial-ups.jpg',
-    date: '2025-08-14',
+    date: '2025-08-27',
     readTime: '16 min read',
     category: 'Industrial',
     content: '',
     order: 4,
   },
   {
-    id: 'choosing-right-ups-for-business',
-    title: 'How to Choose the Right UPS for Your Business',
-    excerpt: 'Learn how to select the ideal UPS capacity based on your business requirements and critical equipment.',
-    image: '/images/service-installation.jpg',
-    date: '2025-06-15',
-    readTime: '7 min read',
-    category: 'UPS Selection',
-    content: `
-      <p>Choosing the right UPS system is one of the most critical decisions for protecting your business operations. An undersized UPS leaves you vulnerable, while an oversized one wastes resources.</p>
-
-      <h2>Understanding Your Power Requirements</h2>
-      <p>Start by calculating the total wattage of all equipment you need to protect. Include computers, servers, networking gear, and any other critical loads. Add a 20-30% buffer for future expansion.</p>
-
-      <h2>UPS Topology: Online vs Line-Interactive</h2>
-      <p><strong>Online UPS:</strong> Provides continuous double-conversion power conditioning. Best for sensitive equipment and critical applications.</p>
-      <p><strong>Line-Interactive UPS:</strong> Offers good protection with higher efficiency. Suitable for small to medium business applications.</p>
-
-      <h2>Battery Runtime Considerations</h2>
-      <p>Determine how long you need backup power during an outage. For most businesses, 10-15 minutes provides sufficient time for orderly shutdown or generator startup.</p>
-
-      <h2>Key Features to Look For</h2>
-      <ul>
-        <li>SNMP monitoring capabilities for remote management</li>
-        <li>Hot-swappable batteries for zero-downtime maintenance</li>
-        <li>Parallel redundancy for mission-critical applications</li>
-        <li>Emergency Power Off (EPO) functionality</li>
-      </ul>
-    `,
+    id: 'voltage-stabilizer-for-fridge',
+    title: 'Voltage Stabilizer for Fridge: How to Choose the Right One in India',
+    excerpt: 'A voltage stabilizer for fridge helps regulate incoming voltage and provides protection when the electricity supply moves outside the stabilizer\'s operating range. This guide explains its features, sizing tips and how to choose the right model for your refrigerator.',
+    image: '/images/products/stabilizer.jpg',
+    date: '2025-09-17',
+    readTime: '8 min read',
+    category: 'Power Quality',
+    content: '',
+    order: 5,
+  },
+  {
+    id: 'hybrid-solar-inverter',
+    title: 'Hybrid Solar Inverter: Working, Benefits, Types and How to Choose the Right System',
+    excerpt: 'Solar energy is becoming an increasingly practical option for homes and businesses looking to manage electricity costs and improve energy reliability. A hybrid solar inverter combines solar power generation, battery storage and grid electricity management in one system.',
+    image: '/images/products/hybrid-solar-inverter.jpg',
+    imageAlt: 'Hybrid solar inverter with solar panels and battery storage',
+    date: '2025-09-25',
+    readTime: '9 min read',
+    category: 'Solar Power',
+    content: '',
   },
   {
     id: 'benefits-of-annual-ups-maintenance',
@@ -103,7 +95,7 @@ export const blogs = [
     `,
   },
   {
-    id: 'online-vs-offline-ups-key-differences',
+    id: 'online-vs-offline-ups-comparison-basics',
     title: 'Online UPS vs Offline UPS: Key Differences and How to Choose',
     excerpt: 'A detailed comparison of online and offline UPS systems, covering power quality, transfer time, efficiency, applications, and how to choose the right system for your business.',
     image: '/images/service-inspection.jpg',
