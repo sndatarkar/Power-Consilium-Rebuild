@@ -59,7 +59,7 @@ function HeroSlider({ slidesOverride }) {
           className="hero-bg-img"
           width="1920"
           height="800"
-          loading={current === 0 ? 'eager' : 'lazy'}
+          loading="eager"
         />
         <div className="hero-bg-overlay" />
       </div>

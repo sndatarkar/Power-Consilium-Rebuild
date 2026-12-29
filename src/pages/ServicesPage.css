@@ -1,0 +1,54 @@
+/* ── Services Page ────────────────────────────────── */
+.services-page {
+  padding-top: 80px;
+}
+
+.services-page-hero {
+  padding: 80px 0 60px;
+  background: var(--muted);
+  text-align: center;
+}
+
+.services-page-hero .section-label {
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.services-page-hero h1 {
+  font-size: 2.25rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--foreground);
+  margin: 0.5rem 0 1rem;
+}
+
+.services-page-desc {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--muted-foreground);
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+/* Back to Services link */
+.services-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--primary);
+  text-decoration: none;
+  margin-bottom: 1.5rem;
+  transition: gap 0.25s ease;
+}
+
+.services-back-link:hover {
+  gap: 0.75rem;
+}
+
+@media (max-width: 768px) {
+  .services-page-hero h1 {
+    font-size: 1.75rem;
+  }
+}

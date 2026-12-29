@@ -525,6 +525,15 @@
   margin-right: auto;
 }
 
+.detail-figure-caption {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--muted-foreground);
+  text-align: center;
+  max-width: none;
+  margin: -24px 0 40px;
+}
+
 /* Tables */
 .detail-table {
   width: 100%;

@@ -1,0 +1,177 @@
+/* ── Battery on Rent Page ─────────────────────────── */
+.battery-rent-page .battery-rental-note {
+  margin-top: 1.25rem;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--muted-foreground);
+}
+
+.battery-rental-note--center {
+  max-width: 820px;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+/* Four-wide grids for battery types and brands */
+.battery-types-grid,
+.battery-brands-grid {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.battery-brands-section {
+  background: var(--background);
+}
+
+/* Battery selection steps */
+.battery-selection {
+  padding: 80px 0;
+  background: var(--background);
+}
+
+.battery-selection-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+  margin-top: 2.5rem;
+}
+
+.battery-selection-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  background: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.5rem;
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.battery-selection-card:hover {
+  box-shadow: var(--shadow-md);
+  border-color: var(--primary);
+}
+
+.battery-selection-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.battery-selection-card h3 {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--foreground);
+  margin-bottom: 0.5rem;
+}
+
+.battery-selection-card p {
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--muted-foreground);
+}
+
+/* Service process: six steps in two rows */
+.battery-process-timeline {
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.battery-process-timeline .rent-process-step {
+  flex: 0 0 calc(33.333% - 1rem);
+  margin: 0;
+}
+
+/* Related services */
+.battery-related-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+}
+
+.battery-related-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 2rem;
+  text-decoration: none;
+  color: inherit;
+  transition: box-shadow 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+}
+
+.battery-related-card:hover {
+  box-shadow: var(--shadow-md);
+  border-color: var(--primary);
+  transform: translateY(-2px);
+}
+
+.battery-related-card h3 {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--foreground);
+  margin-bottom: 0.625rem;
+}
+
+.battery-related-card p {
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--muted-foreground);
+  margin-bottom: 1.25rem;
+}
+
+.battery-related-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  margin-top: auto;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .battery-types-grid,
+  .battery-brands-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .battery-selection-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .battery-related-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .battery-process-timeline .rent-process-step {
+    flex: 0 0 calc(50% - 1rem);
+  }
+}
+
+@media (max-width: 768px) {
+  .battery-types-grid,
+  .battery-brands-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .battery-selection {
+    padding: 60px 0;
+  }
+
+  .battery-process-timeline .rent-process-step {
+    flex: 0 0 100%;
+    text-align: left;
+  }
+}

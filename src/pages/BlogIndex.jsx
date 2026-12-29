@@ -8,12 +8,9 @@ const POSTS_PER_PAGE = 9;
 function BlogIndex() {
   const [currentPage, setCurrentPage] = useState(1);
 
-  const sortedBlogs = [...blogs].sort((a, b) => {
-    if (a.order != null && b.order != null) return a.order - b.order;
-    if (a.order != null) return -1;
-    if (b.order != null) return 1;
-    return new Date(b.date) - new Date(a.date);
-  });
+  const cutoffDate = new Date('2025-08-01');
+  const visibleBlogs = blogs.filter((b) => new Date(b.date) >= cutoffDate);
+  const sortedBlogs = [...visibleBlogs].sort((a, b) => new Date(b.date) - new Date(a.date));
   const totalPages = Math.ceil(sortedBlogs.length / POSTS_PER_PAGE);
   const startIndex = (currentPage - 1) * POSTS_PER_PAGE;
   const currentBlogs = sortedBlogs.slice(startIndex, startIndex + POSTS_PER_PAGE);
@@ -42,7 +39,7 @@ function BlogIndex() {
             {currentBlogs.map((blog) => (
               <Link to={`/blog/${blog.id}`} className="blog-card" key={blog.id}>
                 <div className="blog-card-image-wrap">
-                  <img src={blog.image} alt={blog.imageAlt || blog.title} className="blog-card-image" loading="lazy" />
+                  <img src={blog.image} alt={blog.imageAlt || blog.title} className="blog-card-image" loading="eager" />
                 </div>
                 <div className="blog-card-body">
                   <span className="blog-card-category">{blog.category}</span>

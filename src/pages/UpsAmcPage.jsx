@@ -153,7 +153,7 @@ function UpsAmcPage() {
               </div>
             </div>
             <div className="ups-hero-image-wrap">
-              <img src="/images/service-repair.jpg" alt="UPS AMC Services" className="ups-hero-image" />
+              <img src="/images/pan-india-ups-amc-service.jpg" alt="UPS AMC Services" className="ups-hero-image" />
             </div>
           </div>
         </div>
@@ -266,7 +266,7 @@ function UpsAmcPage() {
           <div className="ups-brands-grid ups-reveal">
             {brands.map((b) => (
               <div className="ups-brand-logo-card" key={b.name}>
-                <img src={b.logo} alt={b.name} loading="lazy" />
+                <img src={b.logo} alt={b.name} loading="eager" />
               </div>
             ))}
           </div>

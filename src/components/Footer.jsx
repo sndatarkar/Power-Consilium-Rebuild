@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Phone } from 'lucide-react';
+import { Phone, MapPin } from 'lucide-react';
 import './Footer.css';
 
 function Footer() {
@@ -20,6 +20,10 @@ function Footer() {
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
               sales@power-consilium.com
             </a>
+            <div className="footer-contact footer-address">
+              <MapPin size={16} />
+              <span>10, Krishnasthal Complex, 004 Ground Floor, Vanmali Building, Miragaon, Mira Road East, Thane, Maharashtra 401107</span>
+            </div>
           </div>
 
           <div className="footer-col">
@@ -27,7 +31,7 @@ function Footer() {
             <ul>
               <li><Link to="/">Home</Link></li>
               <li><Link to="/#about">About Us</Link></li>
-              <li><Link to="/#services">Services</Link></li>
+              <li><Link to="/services">Services</Link></li>
               <li><Link to="/#products">Products</Link></li>
               <li><Link to="/#why-choose-us">Why Choose Us</Link></li>
               <li><Link to="/blog">Blog</Link></li>
@@ -38,11 +42,13 @@ function Footer() {
             <h4>Our Services</h4>
             <ul>
               <li><Link to="/services/pan-india-ups-amc">UPS AMC Services</Link></li>
-              <li><Link to="/services/installation-commissioning">Installation & Commissioning</Link></li>
-              <li><Link to="/#services">Site Inspection & Load Study</Link></li>
-              <li><Link to="/#services">Battery Supply & Replacements</Link></li>
-              <li><Link to="/#services">Supply of UPS on Rent</Link></li>
-              <li><Link to="/#services">Energy & Power Audit</Link></li>
+              <li><Link to="/services/ups-installation">UPS Installation</Link></li>
+              <li><Link to="/services/supply-of-ups-on-rent">UPS on Rent</Link></li>
+              <li><Link to="/services/ups-battery-supply-replacement">UPS Battery Supply and Replacement</Link></li>
+              <li><Link to="/services/battery-supply-replacement">Inverter Battery Supply</Link></li>
+              <li><Link to="/services/battery-on-rent">Battery on Rent</Link></li>
+              <li><Link to="/services/supply-of-online-ups">Supply of Online UPS</Link></li>
+              <li><Link to="/services/voltage-stabilizer">Voltage Stabilizer</Link></li>
             </ul>
           </div>
 

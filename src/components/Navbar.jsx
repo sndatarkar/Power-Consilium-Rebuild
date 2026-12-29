@@ -5,7 +5,7 @@ import './Navbar.css';
 const navItems = [
   { label: 'Home', href: '/' },
   { label: 'About', href: '/#about' },
-  { label: 'Services', href: '/#services' },
+  { label: 'Services', href: '/services' },
   { label: 'Products', href: '/#products' },
   { label: 'Why Choose Us', href: '/#why-choose-us' },
   { label: 'Blog', href: '/blog' },
@@ -32,8 +32,8 @@ function Navbar() {
     e.preventDefault();
     setIsMobileOpen(false);
 
-    if (href === '/blog') {
-      navigate('/blog');
+    if (href === '/blog' || href === '/services') {
+      navigate(href);
       return;
     }
 

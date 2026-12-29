@@ -22,12 +22,12 @@ const statCards = [
 ];
 
 const services = [
-  { title: 'Pan India UPS AMC Services', desc: 'Card-level repair services for all UPS makes and models with quick turnaround time.', image: '/images/service-repair.jpg', link: '/services/pan-india-ups-amc' },
+  { title: 'Pan India UPS AMC Services', desc: 'Card-level repair services for all UPS makes and models with quick turnaround time.', image: '/images/pan-india-ups-amc-service.jpg', link: '/services/pan-india-ups-amc' },
+  { title: 'UPS Installation', desc: 'Expert installation and commissioning services ensuring seamless setup and operation of UPS systems and power infrastructure.', image: '/images/ups-installation-service.jpg', link: '/services/ups-installation' },
   { title: 'Supply of UPS on Rent', desc: 'Convenient UPS rental service for events, projects, and emergency requirements.', image: '/images/service-rental.jpg', link: '/services/supply-of-ups-on-rent' },
-  { title: 'Site Inspection & Load Study', desc: 'Conducting load studies and site inspections for optimized UPS performance.', image: '/images/service-inspection.jpg', link: '/#services' },
-  { title: 'Battery Supply & Replacements', desc: 'Reliable battery supply and replacement for all UPS systems.', image: '/images/service-battery.jpg', link: '/#services' },
-  { title: 'Supply of Online UPS', desc: 'Supply of genuine Online UPS systems for offices, industries, hospitals, IT infrastructure, commercial buildings and data centers across India.', image: '/images/service-installation.jpg', link: '/services/supply-of-online-ups' },
-  { title: 'Energy & Power Audit', desc: 'Comprehensive energy and power audit services to optimize efficiency.', image: '/images/service-audit.jpg', link: '/#services' },
+  { title: 'UPS Battery Supply and Replacement', desc: 'Reliable battery supply and replacement for all UPS systems.', image: '/images/ups-battery-supply-replacement-service.jpg', link: '/services/ups-battery-supply-replacement' },
+  { title: 'Inverter Battery Supply', desc: 'Get reliable inverter battery supply and replacement support for commercial and industrial power backup requirements.', image: '/images/inverter-battery-supply-service.jpg', link: '/services/battery-supply-replacement' },
+  { title: 'Supply of Online UPS', desc: 'Supply of genuine Online UPS systems for offices, industries, hospitals, IT infrastructure, commercial buildings and data centers across India.', image: '/images/supply-of-online-ups-service.jpg', link: '/services/supply-of-online-ups' },
 ];
 
 const powerSolutions = [
@@ -220,14 +220,21 @@ function HomePage() {
           <div className="services-grid">
             {services.map((service) => (
               <div className="service-card" key={service.title}>
-                <img src={service.image} alt={service.title} className="service-card-image" />
+                <img src={service.image} alt={service.title} className="service-card-image" loading="eager" />
                 <div className="service-card-body">
                   <h3>{service.title}</h3>
                   <p>{service.desc}</p>
-                  <Link to={service.link} className="service-card-link">
-                    Learn More
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-                  </Link>
+                  {service.link ? (
+                    <Link to={service.link} className="service-card-link">
+                      Learn More
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                    </Link>
+                  ) : (
+                    <span className="service-card-link service-card-link-muted" aria-disabled="true">
+                      Learn More
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                    </span>
+                  )}
                 </div>
               </div>
             ))}
@@ -309,7 +316,7 @@ function HomePage() {
               {oemMarquee.map((brand, i) => (
                 <li className="oem-marquee-item" key={`${brand.name}-${i}`}>
                   <div className="oem-marquee-card">
-                    <img src={brand.logo} alt={brand.name} loading="lazy" />
+                    <img src={brand.logo} alt={brand.name} loading="eager" />
                   </div>
                 </li>
               ))}
@@ -359,7 +366,7 @@ function HomePage() {
               {clientMarquee.map((client, i) => (
                 <li className="client-marquee-item" key={`${client.name}-${i}`}>
                   <div className="client-marquee-card">
-                    <img src={client.logo} alt={client.name} loading="lazy" />
+                    <img src={client.logo} alt={client.name} loading="eager" />
                   </div>
                 </li>
               ))}
@@ -392,7 +399,7 @@ function HomePage() {
                 </div>
                 <div className="contact-item contact-item-start">
                   <MapPin className="contact-icon" />
-                  <span>Mumbai, India</span>
+                  <span>10, Krishnasthal Complex, 004 Ground Floor, Vanmali Building, Miragaon, Mira Road East, Thane, Maharashtra 401107</span>
                 </div>
               </div>
             </div>
@@ -476,10 +483,10 @@ function HomePage() {
         <div className="container">
           <div className="map-wrapper">
             <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d241317.11609823277!2d72.74109995709657!3d19.08219783958221!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7c6306644edc1%3A0x5da4ed8f8d648c69!2sMumbai%2C%20Maharashtra!5e0!3m2!1sen!2sin!4v1690000000000!5m2!1sen!2sin"
+              src="https://www.google.com/maps?q=10%2C%20Krishnasthal%20Complex%2C%20004%20Ground%20Floor%2C%20Vanmali%20Building%2C%20Miragaon%2C%20Mira%20Road%20East%2C%20Thane%2C%20Maharashtra%20401107&output=embed"
               title="Power Consilium Location"
               allowFullScreen
-              loading="lazy"
+              loading="eager"
               referrerPolicy="no-referrer-when-downgrade"
             />
           </div>
